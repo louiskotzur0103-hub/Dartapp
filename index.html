@@ -29,8 +29,8 @@ h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--dim)
 section.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{flex:1;min-width:56px}
-.seg button.on,.mult button.on{background:var(--accent);color:#1a1300;border-color:var(--accent);font-weight:700}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.seg button.on,.mult button.on{background:var(--accent);color:var(--acc-ink);border-color:var(--accent);font-weight:700}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
 .stepper{display:flex;align-items:center;gap:10px}
 .stepper b{min-width:24px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums}
@@ -38,7 +38,7 @@ input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);bo
 .sw{appearance:none;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;border:0;padding:0}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--fg);transition:transform .15s}
 .sw.on{background:var(--ok)}.sw.on::after{transform:translateX(18px)}
-.primary{width:100%;margin-top:18px;padding:16px;font-size:18px;font-weight:800;background:var(--accent);color:#1a1300;border-color:var(--accent)}
+.primary{width:100%;margin-top:18px;padding:16px;font-size:18px;font-weight:800;background:var(--accent);color:var(--acc-ink);border-color:var(--accent)}
 .ghost{width:100%;margin-top:10px}
 .note{color:var(--dim);font-size:13px;margin:8px 0 0}
 
@@ -48,7 +48,7 @@ input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);bo
 .scores.n1,.scores.n2{grid-template-columns:1fr}
 .scores.n2{grid-template-columns:1fr 1fr}
 .card{background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:10px 12px;min-width:0}
-.card.cur{border-color:var(--accent);background:#1c2218}
+.card.cur{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
 .card .top{display:flex;justify-content:space-between;gap:8px;color:var(--dim);font-size:13px}
 .card .name{color:var(--fg);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card .score{font-size:56px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin:4px 0}
@@ -76,15 +76,19 @@ input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);bo
 .vwrap video{object-fit:fill}
 .camctl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
 .camctl label{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:6px;margin-left:auto}
-.camctl select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px}
+.camctl select,#sel-voice{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0;max-width:62%}
 .pad{margin-top:10px}
 .mult{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
 .nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .nums button{padding:12px 0;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
 .nums2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
 .next{background:var(--ok);color:#06210f;border-color:var(--ok);font-weight:800}
+.sw-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dot{width:30px;height:30px;border-radius:50%;padding:0;border:2px solid var(--line)}
+.dot.on{border-color:var(--fg);box-shadow:0 0 0 2px var(--bg) inset}
+input[type=color]{width:46px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
 .tvx{display:none}
-.win{position:fixed;inset:0;background:rgba(6,9,8,.94);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
+.win{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 94%,transparent);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
 .win .in{background:var(--panel);border:2px solid var(--accent);border-radius:20px;padding:24px;max-width:420px;width:100%;text-align:center}
 .win h3{font-size:34px;margin:0 0 4px}
 .win p{color:var(--dim);margin:4px 0}
@@ -133,7 +137,17 @@ input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);bo
   <h2>Optionen</h2>
   <section class="box">
     <div class="row"><span>Caller (Stimme + Finish-Ansage)</span><button class="sw" id="sw-caller" data-a="sw" data-k="caller" role="switch"></button></div>
+    <div class="row"><span>Caller-Sprache</span><div class="seg" id="seg-lang" style="flex:0 0 auto"></div></div>
+    <div class="row"><select id="sel-voice" aria-label="Caller-Stimme"></select><button data-a="testvoice">Stimme testen</button></div>
     <div class="row"><span>Kamera-Erkennung</span><button class="sw" id="sw-camera" data-a="sw" data-k="camera" role="switch"></button></div>
+  </section>
+
+  <h2>Design</h2>
+  <section class="box">
+    <div class="seg" id="seg-theme"></div>
+    <div class="row"><span>Akzentfarbe</span><div class="sw-row" id="swatches"></div><input type="color" id="c-accent" aria-label="Eigene Akzentfarbe"></div>
+    <div class="row"><span>Hintergrund</span><input type="color" id="c-bg" aria-label="Eigene Hintergrundfarbe"></div>
+    <button class="ghost" data-a="resettheme">Farben zurücksetzen</button>
   </section>
 
   <button class="primary" data-a="start">Spiel starten</button>
@@ -255,11 +269,17 @@ function lbl(d){
   if(d.m===2) return d.n===25?'Bull':'D'+d.n;
   return String(d.n);
 }
-function spk(d){
-  if(d.n===0) return 'Null';
-  if(d.m===3) return 'Triple '+d.n;
-  if(d.m===2) return d.n===25?'Bullseye':'Double '+d.n;
-  return d.n===25?'Fünfundzwanzig':String(d.n);
+function spk(d,lang){
+  if(lang==='de'){
+    if(d.n===0) return 'Null';
+    if(d.m===3) return 'Triple '+d.n;
+    if(d.m===2) return d.n===25?'Bullseye':'Double '+d.n;
+    return d.n===25?'Fünfundzwanzig':String(d.n);
+  }
+  if(d.n===0) return 'no score';
+  if(d.m===3) return 'treble '+d.n;
+  if(d.m===2) return d.n===25?'bullseye':'double '+d.n;
+  return d.n===25?'twenty five':String(d.n);
 }
 
 // ---- Spiellogik ----
@@ -314,16 +334,60 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function load(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
 
-let S=Object.assign({names:['','','',''],count:2,start:501,sets:1,legs:3,caller:true,camera:false,camSide:'top'},load('dart.settings')||{});
+let S=Object.assign({names:['','','',''],count:2,start:501,sets:1,legs:3,caller:true,camera:false,camSide:'top',lang:'en',voice:'',theme:{bg:'#0e1311',accent:'#ffb81c'}},load('dart.settings')||{});
+const THEMES=[['Pub','#0e1311','#ffb81c'],['Schwarz','#000000','#ffb81c'],['Marine','#0b1220','#4cc9f0'],['Hell','#f4f5f2','#c46a00']];
+const ACCENTS=['#ffb81c','#3ecf8e','#ff6161','#4cc9f0','#c77dff','#ff8fab','#ffffff'];
+const h2r=h=>{h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.substr(i,2),16));};
+const r2h=r=>'#'+r.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const mixc=(a,b,t)=>{const x=h2r(a),y=h2r(b);return r2h(x.map((v,i)=>v+(y[i]-v)*t));};
+const lumc=h=>{const [r,g,b]=h2r(h).map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*r+0.7152*g+0.0722*b;};
+function applyTheme(){
+  const t=S.theme||{bg:'#0e1311',accent:'#ffb81c'};
+  const dark=lumc(t.bg)<0.4, fg=dark?'#eef1ec':'#16201b', w=dark?'#ffffff':'#000000', st=document.documentElement.style;
+  st.setProperty('--bg',t.bg); st.setProperty('--panel',mixc(t.bg,w,.05)); st.setProperty('--panel2',mixc(t.bg,w,.09)); st.setProperty('--line',mixc(t.bg,w,.17));
+  st.setProperty('--fg',fg); st.setProperty('--dim',mixc(fg,t.bg,.45)); st.setProperty('--accent',t.accent);
+  st.setProperty('--acc-ink',lumc(t.accent)>0.35?'#1a1300':'#ffffff');
+  const m=document.querySelector('meta[name=theme-color]'); if(m) m.setAttribute('content',t.bg);
+}
 let G=null,turnBase=null,past=[],selIdx=-1,padMult=1,spoke=false,wakeLock=null;
 
 // ---------- Stimme ----------
-let voiceDE=null;
-function pickVoice(){ if(!window.speechSynthesis)return; const v=speechSynthesis.getVoices(); voiceDE=v.find(x=>/^de(-|_)?DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null; }
+let voice=null;
+function voiceList(){ return window.speechSynthesis?speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(S.lang)):[]; }
+function voiceScore(v){
+  const l=v.lang.replace('_','-').toLowerCase(); let s=0;
+  if(S.lang==='en'){ if(l==='en-gb')s+=30; else if(l==='en-au'||l==='en-ie')s+=20; else if(l==='en-us')s+=10; }
+  else if(l==='de-de') s+=30;
+  const fem=/female|frau|zira|samantha|susan|hazel|katja|anna/i.test(v.name);
+  if(fem) s-=5; else if(/male|daniel|george|arthur|oliver|ryan|guy|brian|james|markus|stefan|conrad/i.test(v.name)) s+=8;
+  if(v.localService) s+=1;
+  return s;
+}
+function fillVoices(){
+  const el=document.getElementById('sel-voice'); if(!el) return;
+  const l=voiceList().sort((a,b)=>voiceScore(b)-voiceScore(a));
+  el.innerHTML=l.length?l.map(v=>`<option value="${esc(v.voiceURI)}" ${voice&&v.voiceURI===voice.voiceURI?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join(''):'<option value="">Standardstimme des Geräts</option>';
+}
+function pickVoice(){
+  if(!window.speechSynthesis) return;
+  const l=voiceList().sort((a,b)=>voiceScore(b)-voiceScore(a));
+  voice=l.find(v=>v.voiceURI===S.voice)||l[0]||null; fillVoices();
+}
 if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
-function say(t){
-  if(!S.caller||!window.speechSynthesis) return;
-  try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(voiceDE)u.voice=voiceDE;u.rate=0.95;speechSynthesis.speak(u);}catch(e){}
+const TXT={
+  en:{start:(n,s)=>`Game on! ${n}, you require ${s}.`,bust:'Bust!',
+      score:t=>t===180?'One hundred and eighty!':t===0?'No score.':String(t),
+      leg:n=>`Game shot, and the leg, ${n}.`,set:n=>`Game shot, and the set, ${n}.`,match:n=>`Game shot, and the match, ${n}!`,
+      next:(n,s,r,nl)=>(nl?'Next leg. ':'')+`${n}, you require ${s}.`+(r?` Checkout: ${r}.`:''),test:'One hundred and eighty!'},
+  de:{start:(n,s)=>`Spiel startet. ${n}, du brauchst ${s}.`,bust:'Überworfen',
+      score:t=>t===180?'Hundertachtzig!':String(t),
+      leg:n=>`Game Shot. Leg für ${n}.`,set:n=>`Game Shot. Das Set geht an ${n}.`,match:n=>`Game Shot und Spiel. ${n} gewinnt!`,
+      next:(n,s,r,nl)=>(nl?'Neues Leg. ':'')+`${n}, du brauchst ${s}.`+(r?` Finish: ${r}`:''),test:'Hundertachtzig!'}
+};
+const tx=()=>TXT[S.lang]||TXT.en;
+function say(t,force){
+  if((!S.caller&&!force)||!window.speechSynthesis) return;
+  try{const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:(S.lang==='de'?'de-DE':'en-GB');if(voice)u.voice=voice;u.rate=0.95;u.pitch=0.9;speechSynthesis.speak(u);}catch(e){}
 }
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200);}
 
@@ -334,6 +398,11 @@ function renderMenu(){
   $('#names').innerHTML=Array.from({length:S.count},(_,i)=>`<input type="text" id="nm${i}" maxlength="16" placeholder="Spieler ${i+1}" value="${esc(S.names[i]||'')}" aria-label="Name Spieler ${i+1}">`).join('');
   $('#v-sets').textContent=S.sets; $('#v-legs').textContent=S.legs;
   $('#sw-caller').classList.toggle('on',S.caller); $('#sw-caller').setAttribute('aria-checked',S.caller);
+  $('#seg-lang').innerHTML=[['en','English'],['de','Deutsch']].map(([l,t])=>`<button data-a="lang" data-l="${l}" class="${S.lang===l?'on':''}">${t}</button>`).join('');
+  fillVoices();
+  $('#seg-theme').innerHTML=THEMES.map(([n,b,a])=>`<button data-a="theme" data-bg="${b}" data-ac="${a}" class="${S.theme.bg===b&&S.theme.accent===a?'on':''}">${n}</button>`).join('');
+  $('#swatches').innerHTML=ACCENTS.map(c=>`<button class="dot ${S.theme.accent===c?'on':''}" data-a="accent" data-c="${c}" style="background:${c}" aria-label="Akzentfarbe ${c}"></button>`).join('');
+  $('#c-accent').value=S.theme.accent; $('#c-bg').value=S.theme.bg;
   $('#sw-camera').classList.toggle('on',S.camera); $('#sw-camera').setAttribute('aria-checked',S.camera);
   const saved=load('dart.game'); $('#resume').hidden=!(saved&&saved.G&&saved.G.phase!=='done');
 }
@@ -347,7 +416,7 @@ function startGame(g,keepPast){
   $('#cam').hidden=!S.camera;
   if(S.camera) camStart(); else camStop();
   keepAwake();
-  say('Spiel startet. '+G.players[G.cur].name+' beginnt.');
+  say(tx().start(G.players[G.cur].name,G.players[G.cur].score));
 }
 function save(){ store('dart.game',{G,turnBase,past:past.slice(-30)}); }
 function keepAwake(){ try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(l=>wakeLock=l).catch(()=>{}); }catch(e){} }
@@ -357,11 +426,11 @@ function doDart(m,n){
   if(!G) return;
   const ev=applyDart(G,m,n); if(!ev) return;
   const p=G.players[G.cur];
-  if(ev.kind==='bust') say('Überworfen');
-  else if(ev.kind==='turnend'){ const t=G.turnDarts.reduce((s,d)=>s+d.v,0); say(t===180?'Hundertachtzig!':String(t)); spoke=true; }
-  else if(ev.kind==='leg') say('Game Shot. Leg für '+p.name);
-  else if(ev.kind==='set') say('Game Shot. Das Set geht an '+p.name);
-  else if(ev.kind==='match') say('Game Shot und Spiel. '+p.name+' gewinnt!');
+  if(ev.kind==='bust') say(tx().bust);
+  else if(ev.kind==='turnend'){ const t=G.turnDarts.reduce((s,d)=>s+d.v,0); say(tx().score(t)); spoke=true; }
+  else if(ev.kind==='leg') say(tx().leg(p.name));
+  else if(ev.kind==='set') say(tx().set(p.name));
+  else if(ev.kind==='match') say(tx().match(p.name));
   selIdx=-1; render(); save();
 }
 function setTurn(list){ G=replayTurn(turnBase,list); }
@@ -376,16 +445,14 @@ function undo(){
 }
 function doNext(){
   if(!G||G.phase==='done') return;
-  if(!spoke&&G.phase==='throw'&&G.turnDarts.length) say(String(G.turnDarts.reduce((s,d)=>s+d.v,0)));
+  if(!spoke&&G.phase==='throw'&&G.turnDarts.length) say(tx().score(G.turnDarts.reduce((s,d)=>s+d.v,0)));
   past.push({base:turnBase,darts:G.turnDarts.map(d=>({m:d.m,n:d.n}))}); if(past.length>40) past.shift();
   const legEnd=G.pending==='leg'||G.pending==='set';
   if(G.phase==='throw') G.phase='removal';
   advance(G); turnBase=clone(G); spoke=false; selIdx=-1;
   render(); save();
   const p=G.players[G.cur], r=checkout(p.score,3);
-  let t=(legEnd?'Neues Leg. ':'')+p.name+', du brauchst '+p.score+'.';
-  if(r) t+=' Finish: '+r.map(spk).join(', ');
-  say(t);
+  say(tx().next(p.name,p.score,r?r.map(d=>spk(d,S.lang)).join(', '):'',legEnd));
 }
 
 function finishText(score,darts){
@@ -581,7 +648,12 @@ document.addEventListener('click',e=>{
     case 'count': readNames(); S.count=+b.dataset.n; renderMenu(); break;
     case 'startscore': readNames(); S.start=+b.dataset.n; renderMenu(); break;
     case 'step': { readNames(); const k=b.dataset.k; S[k]=Math.min(k==='sets'?9:11,Math.max(1,S[k]+(+b.dataset.d))); renderMenu(); break; }
-    case 'sw': readNames(); S[b.dataset.k]=!S[b.dataset.k]; renderMenu(); break;
+    case 'sw': readNames(); S[b.dataset.k]=!S[b.dataset.k]; store('dart.settings',S); renderMenu(); break;
+    case 'lang': readNames(); S.lang=b.dataset.l; S.voice=''; pickVoice(); store('dart.settings',S); renderMenu(); say(tx().test,true); break;
+    case 'theme': readNames(); S.theme={bg:b.dataset.bg,accent:b.dataset.ac}; applyTheme(); store('dart.settings',S); renderMenu(); break;
+    case 'accent': readNames(); S.theme.accent=b.dataset.c; applyTheme(); store('dart.settings',S); renderMenu(); break;
+    case 'resettheme': readNames(); S.theme={bg:'#0e1311',accent:'#ffb81c'}; applyTheme(); store('dart.settings',S); renderMenu(); break;
+    case 'testvoice': if(window.speechSynthesis) speechSynthesis.cancel(); say(tx().test,true); break;
     case 'start': readNames(); store('dart.settings',S); startGame(newGame(S)); break;
     case 'resume': { const s=load('dart.game'); if(s){ G=s.G; turnBase=s.turnBase; past=s.past||[]; startGame(G,true); turnBase=s.turnBase; } break; }
     case 'menu': if(window.speechSynthesis) speechSynthesis.cancel(); camStop(); document.body.classList.remove('tv'); $('#game').hidden=true; $('#win').hidden=true; $('#menu').hidden=false; renderMenu(); break;
@@ -597,9 +669,12 @@ document.addEventListener('click',e=>{
     case 'ref': takeRef(); break;
   }
 });
+$('#sel-voice').addEventListener('change',e=>{ S.voice=e.target.value; store('dart.settings',S); pickVoice(); if(window.speechSynthesis) speechSynthesis.cancel(); say(tx().test,true); });
+$('#c-accent').addEventListener('input',e=>{ S.theme.accent=e.target.value; applyTheme(); store('dart.settings',S); });
+$('#c-bg').addEventListener('input',e=>{ S.theme.bg=e.target.value; applyTheme(); store('dart.settings',S); });
 $('#camside').addEventListener('change',e=>{ Cam.side=e.target.value; S.camSide=e.target.value; store('dart.settings',S); });
 
-renderMenu();
+applyTheme(); renderMenu();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
