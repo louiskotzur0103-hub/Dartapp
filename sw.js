@@ -1,4 +1,4 @@
-const CACHE = 'dart-scorer-v1';
+const CACHE = 'dart-scorer-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
